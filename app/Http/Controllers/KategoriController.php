@@ -11,10 +11,13 @@ class KategoriController extends Controller
      * Display a listing of the resource.
      */
     public function index()
-    {
-        $allKategori = Kategori::all();
-        return view('kategori.index', compact('allKategori'));
-    }
+{
+    // 1. Ambil semua data dari Model Kategori
+    $kategori = Kategori::all();
+
+    // 2. Kirim data tersebut ke view menggunakan 'compact'
+    return view('kategori.index', compact('kategori'));
+}
 
     /**
      * Show the form for creating a new resource.
@@ -39,6 +42,12 @@ class KategoriController extends Controller
        
        //redirect ke index kategori
        return redirect()->route('kategori.index');
+
+        // Di dalam metode store()
+        $request->validate([
+            'nama_kategori' => 'required',
+            'status' => 'required', // Tambahkan ini
+        ]);
     }
 
     /**
@@ -72,6 +81,13 @@ class KategoriController extends Controller
        
        //redirect ke index kategori
        return redirect()->route('kategori.index');
+
+       // Di dalam metode update()
+        $request->validate([
+            'nama_kategori' => 'required',
+            'status' => 'required', // Tambahkan ini
+        ]);
+        $kategori->update($request->all());
     }
 
     /**

@@ -39,6 +39,11 @@ class PenerbitController extends Controller
        
        //redirect ke index penerbit
        return redirect()->route('penerbit.index');
+       
+       $request->validate([
+        'nama_penerbit' => 'required',
+        'status' => 'required', // Tambahkan ini
+        ]);
     }
 
     /**
@@ -72,6 +77,11 @@ class PenerbitController extends Controller
        
        //redirect ke index penerbit
        return redirect()->route('penerbit.index');
+       $request->validate([
+        'nama_kategori' => 'required',
+        'status' => 'required', // Tambahkan ini
+        ]);
+        $kategori->update($request->all());
     }
 
     /**

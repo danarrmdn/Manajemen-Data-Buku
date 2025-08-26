@@ -14,8 +14,14 @@ class BukuController extends Controller
      */
     public function index()
     {
-        $allBuku = Buku::all();
-        return view('buku.index', compact('allBuku'));
+        // Ambil data untuk tabel
+        $data['allBuku'] = Buku::with(['penerbit', 'kategori'])->get();
+
+        // Ambil data untuk dropdown di modal
+        $data['allPenerbit'] = Penerbit::where('status', 'Aktif')->get();
+        $data['allKategori'] = Kategori::where('status', 'Aktif')->get();
+
+        return view('buku.index', $data);
     }
 
     /**
@@ -23,11 +29,13 @@ class BukuController extends Controller
      */
     public function create()
     {
-        $penerbit = Penerbit::all();
-        $kategori = Kategori::all();
-        return view('buku.create', compact('kategori', 'penerbit'));
-    }
+        // Ganti nama variabelnya agar cocok dengan view
+        $allPenerbit = Penerbit::where('status', 'Aktif')->get();
+        $allKategori = Kategori::where('status', 'Aktif')->get();
 
+        // Kirim data dengan nama yang sudah benar
+        return view('buku.create', compact('allPenerbit', 'allKategori'));
+    }
     /**
      * Store a newly created resource in storage.
      */
@@ -62,8 +70,10 @@ class BukuController extends Controller
      */
     public function edit(Buku $buku)
     {
-        $penerbit = Penerbit::all();
-        $kategori = Kategori::all();
+        // Ambil HANYA penerbit dan kategori yang statusnya "Aktif"
+        $penerbit = Penerbit::where('status', 'Aktif')->get();
+        $kategori = Kategori::where('status', 'Aktif')->get();
+
         return view('buku.edit', compact('buku', 'kategori', 'penerbit'));
     }
 
