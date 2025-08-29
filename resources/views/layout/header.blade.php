@@ -15,20 +15,16 @@
         <h1 class="text-3xl font-bold text-gray-700">Manajemen Data Buku</h1>
         <nav class="mt-4">
             <ul class="flex items-center space-x-4">
-                
-                {{-- Blok ini hanya akan berjalan jika pengguna sudah login --}}
                 @auth
-                    {{-- Tampilkan tautan navigasi berdasarkan peran --}}
+                    {{-- Tautan ini HANYA muncul untuk Admin dan Operator --}}
                     @if(in_array(Auth::user()->role, ['admin', 'operator']))
                         <li><a href="/kategori" class="text-blue-500 hover:text-blue-700">Kategori</a></li>
                         <li><a href="/penerbit" class="text-blue-500 hover:text-blue-700">Penerbit</a></li>
                         <li><a href="/buku" class="text-blue-500 hover:text-blue-700">Buku</a></li>
                     @endif
-
-                    {{-- Spacer agar elemen berikutnya ke pojok kanan --}}
-                    <li class="flex-grow"></li>
-
-                    {{-- Tampilkan sambutan dan tombol Logout --}}
+                @endauth
+                <li class="flex-grow"></li>
+                @auth
                     <li><span class="text-gray-600">Welcome, {{ Auth::user()->name }} ({{ Auth::user()->role }})</span></li>
                     <li>
                         <form action="{{ route('logout') }}" method="POST" style="display: inline;">
@@ -37,7 +33,6 @@
                         </form>
                     </li>
                 @endauth
-
             </ul>
         </nav>
     </header>

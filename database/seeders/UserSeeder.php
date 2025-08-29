@@ -32,6 +32,13 @@ class UserSeeder extends Seeder
                 'password' => Hash::make('operator123'),
                 'role' => 'operator',
             ],
+            // Pengguna Biasa
+            [
+                'name' => 'Pengguna Biasa',
+                'email' => 'pengguna@gmail.com',
+                'password' => Hash::make('pengguna123'),
+                'role' => 'pengguna',
+            ],
         ]);
     }
 }

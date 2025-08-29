@@ -28,7 +28,20 @@ class AuthController extends Controller
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
 
-            return redirect()->intended('dashboard');
+            $user = Auth::user();
+            // Arahkan ke rute dengan nama baru
+            if ($user->role == 'admin') {
+                return redirect()->intended(route('admin.buku.index'));
+            }
+            if ($user->role == 'operator') {
+                return redirect()->intended(route('operator.buku.index'));
+            }
+            if ($user->role == 'supervisor') {
+                return redirect()->intended(route('supervisor.dashboard'));
+            }
+            if ($user->role == 'pengguna') {
+                return redirect()->intended(route('user.dashboard'));
+            }
         }
 
         return back()->withErrors([
@@ -42,12 +55,8 @@ class AuthController extends Controller
     public function logout(Request $request)
     {
         Auth::logout();
-
         $request->session()->invalidate();
-
         $request->session()->regenerateToken();
-
-        // Pastikan baris ini mengarahkan ke halaman login
         return redirect('/login');
     }
 }

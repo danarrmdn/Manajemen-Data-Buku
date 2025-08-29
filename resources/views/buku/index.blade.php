@@ -46,16 +46,18 @@
                     <td class="py-3 px-6 text-left">{{ $r->penerbit->nama_penerbit }}</td>
                     <td class="py-3 px-6 text-left">{{ $r->kategori->nama_kategori }}</td>
                     {{-- Tombol Aksi hanya untuk Admin --}}
-                    @if(Auth::user()->role == 'admin')
+                    @if(Auth::user()->role == ['admin', 'operator'])
                     <td class="py-3 px-6 text-center">
                         <div class="flex item-center justify-center space-x-2">
-                            <a href="{{ route('buku.show', $r->id) }}" class="bg-blue-500 hover:bg-blue-700 text-white py-1 px-3 rounded-md text-xs">Show</a>
-                            <a href="{{ route('buku.edit', $r->id) }}" class="bg-yellow-500 hover:bg-yellow-700 text-white py-1 px-3 rounded-md text-xs">Edit</a>
-                            <form action="{{ route('buku.destroy', $r->id) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus data ini?');">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="bg-red-500 hover:bg-red-700 text-white py-1 px-3 rounded-md text-xs">Delete</button>
-                            </form>
+                             <a href="{{ route(Auth::user()->role . '.buku.show', $r->id) }}" class="bg-blue-500 hover:bg-blue-700 text-white py-1 px-3 rounded-md text-xs">Show</a>
+                            @if(Auth::user()->role == 'admin')
+                                <a href="{{ route('admin.buku.edit', $r->id) }}" class="bg-yellow-500 hover:bg-yellow-700 text-white py-1 px-3 rounded-md text-xs">Edit</a>
+                                <form action="{{ route('admin.buku.destroy', $r->id) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus data ini?');">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="bg-red-500 hover:bg-red-700 text-white py-1 px-3 rounded-md text-xs">Delete</button>
+                                </form>
+                            @endif
                         </div>
                     </td>
                     @endif
