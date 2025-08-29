@@ -13,10 +13,10 @@ class KategoriController extends Controller
     public function index()
 {
     // 1. Ambil semua data dari Model Kategori
-    $kategori = Kategori::all();
+    $allKategori = Kategori::all();
 
     // 2. Kirim data tersebut ke view menggunakan 'compact'
-    return view('kategori.index', compact('kategori'));
+    return view('kategori.index', compact('allKategori'));
 }
 
     /**

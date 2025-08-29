@@ -22,7 +22,7 @@
     {{-- Tabel Daftar Buku --}}
     <div class="overflow-x-auto">
         <table class="min-w-full bg-white">
-             <thead class="bg-gray-200 text-gray-600 uppercase text-sm leading-normal">
+              <thead class="bg-gray-200 text-gray-600 uppercase text-sm leading-normal">
                 <tr>
                     <th class="py-3 px-6 text-left">No.</th>
                     <th class="py-3 px-6 text-left">Judul Buku</th>
@@ -46,18 +46,18 @@
                     <td class="py-3 px-6 text-left">{{ $r->penerbit->nama_penerbit }}</td>
                     <td class="py-3 px-6 text-left">{{ $r->kategori->nama_kategori }}</td>
                     {{-- Tombol Aksi hanya untuk Admin --}}
-                    @if(Auth::user()->role == ['admin', 'operator'])
+                    @if(Auth::user()->role == 'admin')
                     <td class="py-3 px-6 text-center">
                         <div class="flex item-center justify-center space-x-2">
-                             <a href="{{ route(Auth::user()->role . '.buku.show', $r->id) }}" class="bg-blue-500 hover:bg-blue-700 text-white py-1 px-3 rounded-md text-xs">Show</a>
-                            @if(Auth::user()->role == 'admin')
-                                <a href="{{ route('admin.buku.edit', $r->id) }}" class="bg-yellow-500 hover:bg-yellow-700 text-white py-1 px-3 rounded-md text-xs">Edit</a>
-                                <form action="{{ route('admin.buku.destroy', $r->id) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus data ini?');">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="bg-red-500 hover:bg-red-700 text-white py-1 px-3 rounded-md text-xs">Delete</button>
-                                </form>
-                            @endif
+                            {{-- ===================== PERUBAHAN DI SINI ===================== --}}
+                            <a href="{{ route('admin.buku.show', $r->id) }}" class="bg-blue-500 hover:bg-blue-700 text-white py-1 px-3 rounded-md text-xs">Show</a>
+                            <a href="{{ route('admin.buku.edit', $r->id) }}" class="bg-yellow-500 hover:bg-yellow-700 text-white py-1 px-3 rounded-md text-xs">Edit</a>
+                            <form action="{{ route('admin.buku.destroy', $r->id) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus data ini?');">
+                            {{-- ============================================================= --}}
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="bg-red-500 hover:bg-red-700 text-white py-1 px-3 rounded-md text-xs">Delete</button>
+                            </form>
                         </div>
                     </td>
                     @endif
@@ -75,7 +75,9 @@
                 <h4 class="text-xl font-semibold">Tambah Buku Baru</h4>
                 <button @click="openModal = false" class="text-gray-500 hover:text-gray-800">&times;</button>
             </div>
-            <form action="{{ route('buku.store') }}" method="POST">
+            {{-- ===================== PERUBAHAN DI SINI ===================== --}}
+            <form action="{{ route('admin.buku.store') }}" method="POST">
+            {{-- ============================================================= --}}
                 @csrf
                 <div class="mb-4">
                     <label for="judul" class="block text-gray-700 text-sm font-bold mb-2">Judul Buku:</label>

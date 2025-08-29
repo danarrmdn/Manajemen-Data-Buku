@@ -5,7 +5,6 @@
     {{-- Header dengan Tombol Tambah --}}
     <div class="flex justify-between items-center mb-6">
         <h3 class="text-2xl font-semibold">Daftar Penerbit</h3>
-        {{-- Tombol ini hanya untuk Admin --}}
         @if(Auth::user()->role == 'admin')
             <button @click="openModal = true" class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-md">
                 + Tambah Penerbit
@@ -26,26 +25,21 @@
                 <tr>
                     <th class="py-3 px-6 text-left">No.</th>
                     <th class="py-3 px-6 text-left">Nama Penerbit</th>
-                    <th class="py-3 px-6 text-left">Status</th>
-                    {{-- Kolom Aksi hanya untuk Admin --}}
                     @if(Auth::user()->role == 'admin')
                         <th class="py-3 px-6 text-center">Aksi</th>
                     @endif
                 </tr>
             </thead>
             <tbody class="text-gray-600 text-sm font-light">
-                @foreach ( $allPenerbit as $key => $r )
+                @foreach ( $allPenerbit as $key => $penerbit )
                 <tr class="border-b border-gray-200 hover:bg-gray-100">
                     <td class="py-3 px-6 text-left whitespace-nowrap">{{ $key + 1 }}</td>
-                    <td class="py-3 px-6 text-left">{{ $r->nama_penerbit }}</td>
-                    <td class="py-3 px-6 text-left">{{ $r->status }}</td>
-                    {{-- Tombol Aksi hanya untuk Admin --}}
+                    <td class="py-3 px-6 text-left">{{ $penerbit->nama_penerbit }}</td>
                     @if(Auth::user()->role == 'admin')
                     <td class="py-3 px-6 text-center">
                         <div class="flex item-center justify-center space-x-2">
-                            <a href="{{ route('penerbit.show', $r->id) }}" class="bg-blue-500 hover:bg-blue-700 text-white py-1 px-3 rounded-md text-xs">Show</a>
-                            <a href="{{ route('penerbit.edit', $r->id) }}" class="bg-yellow-500 hover:bg-yellow-700 text-white py-1 px-3 rounded-md text-xs">Edit</a>
-                            <form action="{{ route('penerbit.destroy', $r->id) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus data ini?');">
+                            <a href="{{ route('admin.penerbit.edit', $penerbit->id) }}" class="bg-yellow-500 hover:bg-yellow-700 text-white py-1 px-3 rounded-md text-xs">Edit</a>
+                            <form action="{{ route('admin.penerbit.destroy', $penerbit->id) }}" method="POST" onsubmit="return confirm('Yakin hapus?');">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="bg-red-500 hover:bg-red-700 text-white py-1 px-3 rounded-md text-xs">Delete</button>
@@ -59,7 +53,7 @@
         </table>
     </div>
 
-    {{-- Modal hanya untuk Admin --}}
+    {{-- Modal Tambah Penerbit --}}
     @if(Auth::user()->role == 'admin')
     <div x-show="openModal" x-transition class="fixed inset-0 bg-gray-500 bg-opacity-75 flex items-center justify-center z-50" style="display: none;">
         <div class="bg-white rounded-lg shadow-xl p-6 w-full max-w-lg" @click.outside="openModal = false">
@@ -67,7 +61,7 @@
                 <h4 class="text-xl font-semibold">Tambah Penerbit Baru</h4>
                 <button @click="openModal = false" class="text-gray-500 hover:text-gray-800">&times;</button>
             </div>
-            <form action="{{ route('penerbit.store') }}" method="POST">
+            <form action="{{ route('admin.penerbit.store') }}" method="POST">
                 @csrf
                 <div class="mb-4">
                     <label for="nama_penerbit" class="block text-gray-700 text-sm font-bold mb-2">Nama Penerbit:</label>
@@ -81,7 +75,6 @@
         </div>
     </div>
     @endif
-
 </div>
 
 @include('layout.footer')

@@ -18,9 +18,9 @@
                 @auth
                     {{-- Tautan ini HANYA muncul untuk Admin dan Operator --}}
                     @if(in_array(Auth::user()->role, ['admin', 'operator']))
-                        <li><a href="/kategori" class="text-blue-500 hover:text-blue-700">Kategori</a></li>
-                        <li><a href="/penerbit" class="text-blue-500 hover:text-blue-700">Penerbit</a></li>
-                        <li><a href="/buku" class="text-blue-500 hover:text-blue-700">Buku</a></li>
+                        <li><a href="/admin/kategori" class="text-blue-500 hover:text-blue-700">Kategori</a></li>
+                        <li><a href="/admin/penerbit" class="text-blue-500 hover:text-blue-700">Penerbit</a></li>
+                        <li><a href="/admin/buku" class="text-blue-500 hover:text-blue-700">Buku</a></li>
                     @endif
                 @endauth
                 <li class="flex-grow"></li>
